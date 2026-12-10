@@ -1,15 +1,28 @@
-html(lang="en")
+include ./components/icons.pug
+include ./components/data.pug
+doctype html
+html(lang="en", data-theme="dark")
     head
         meta(charset="UTF-8")
         meta(name="viewport", content="width=device-width, initial-scale=1.0")
-        title portfolio
-        block style 
-            link(rel="stylesheet", href="css/style.css")
-    body 
-      include ./components/loader.pug
-      block header 
-      block main 
-      block footer 
-      block script 
-      script(src="js/main.js") 
-      script(src="js/loader.js")
+        meta(name="theme-color", content="#0b0d12")
+        meta(name="description", content="Stanley Orabueze, a self-taught full-stack developer in Lagos building responsive, modern web experiences.")
+        block title
+            title Stanley Orabueze | Full-stack Developer
+        link(rel="icon", href="assets/images/favicon.svg", type="image/svg+xml")
+        link(rel="preconnect", href="https://fonts.googleapis.com")
+        link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap")
+        script.
+            try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}
+        link(rel="stylesheet", href="css/style.css")
+    body
+        include ./components/loader.pug
+        .progress
+        .spot
+        block header
+        block main
+        block footer
+        button.top(aria-label="Back to top")
+            +icon('up')
+        script(src="js/main.js")
+        script(src="js/loader.js")

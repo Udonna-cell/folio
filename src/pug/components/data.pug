@@ -1,0 +1,20 @@
+//- Project data. Items with sample: true are placeholders, replace with real work.
+- var projects = [{slug:'chertnodes',name:'ChertNodes',desc:'Minecraft server hosting platform with a client dashboard and billing.',cat:'web',year:2023,cover:'cover-chertnodes.svg',tags:['HTML','SCSS','Python','Flask'],featured:true,live:'#',cached:'#'},{slug:'protectx',name:'ProtectX',desc:'Discord anti-crash bot that shields servers from raids and exploit payloads.',cat:'bot',year:2023,cover:'cover-protectx.svg',tags:['React','Express','Discord.js','Node.js'],featured:true,live:'#',cached:'#'},{slug:'kahoot',name:'Kahoot Answers Viewer',desc:'Lightweight tool that surfaces answers for a Kahoot quiz in real time.',cat:'tool',year:2022,cover:'cover-kahoot.svg',tags:['CSS','Express','Node.js'],featured:true,live:'#',cached:'#'},{slug:'dotfiles',name:'Dotfiles Manager',desc:'CLI that syncs and bootstraps Linux dotfiles across machines.',cat:'tool',year:2024,cover:'cover-dotfiles.svg',tags:['Lua','Linux','Git'],sample:true,live:'#',cached:'#'},{slug:'pixelboard',name:'Pixel Board',desc:'Collaborative pixel canvas with live cursors and rate limiting.',cat:'web',year:2024,cover:'cover-pixelboard.svg',tags:['TypeScript','Vue','PostgreSQL'],sample:true,live:'#',cached:'#'},{slug:'modlog',name:'ModLog',desc:'Moderation logging bot with searchable case history.',cat:'bot',year:2024,cover:'cover-modlog.svg',tags:['Python','Disnake','SQLite'],sample:true,live:'#',cached:'#'}]
+- var skills = [['Languages',['TypeScript','Lua','Python','JavaScript']],['Frameworks',['React','Vue','Disnake','Discord.js','Flask','Express.js']],['Databases',['SQLite','PostgreSQL','Mongo']],['Frontend',['HTML','CSS','SCSS','EJS','Jinja','REST']],['Tools',['VSCode','Neovim','Linux','Figma','Git','Arch']]]
+- var pages = [['index.html','home','home'],['projects.html','projects','projects'],['about.html','about','about-me'],['contact.html','contact','contact']]
+
+mixin card(p)
+    article.card.reveal(data-cat=p.cat)
+        figure.cover
+            img(src="assets/images/" + p.cover, alt=p.name + " preview", width="640", height="400", loading="lazy")
+            span.badge= p.year
+        .body
+            h3= p.name
+            p= p.desc
+            .tags
+                each t in p.tags
+                    span.chip= t
+            .act
+                a.btn.primary(href=p.live) Live
+                    +icon('external', 14)
+                a.btn(href=p.cached) Cached

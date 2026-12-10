@@ -1,0 +1,33 @@
+mixin icon(name, size)
+    svg.icon(class=name, viewBox="0 0 24 24", width=size || 20, height=size || 20, fill="none", stroke="currentColor", stroke-width="1.8", stroke-linecap="round", stroke-linejoin="round", aria-hidden="true")
+        case name
+            when 'arrow'
+                path(d="M5 12h14M13 6l6 6-6 6")
+            when 'external'
+                path(d="M7 17 17 7M8 7h9v9")
+            when 'mail'
+                rect(x="3", y="5", width="18", height="14", rx="2")
+                path(d="m3 7 9 6 9-6")
+            when 'github'
+                path(d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4")
+            when 'discord'
+                path(d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z")
+            when 'figma'
+                path(d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5zM12 2h3.5a3.5 3.5 0 1 1 0 7H12zM12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0zM5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0zM5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z")
+            when 'sun'
+                circle(cx="12", cy="12", r="4")
+                path(d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4")
+            when 'moon'
+                path(d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z")
+            when 'menu'
+                path(d="M4 6h16M4 12h16M4 18h16")
+            when 'pin'
+                path(d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z")
+                circle(cx="12", cy="10", r="3")
+            when 'send'
+                path(d="m22 2-7 20-4-9-9-4zM22 2 11 13")
+            when 'up'
+                path(d="M12 19V5M5 12l7-7 7 7")
+            when 'clock'
+                circle(cx="12", cy="12", r="9")
+                path(d="M12 7v5l3 2")

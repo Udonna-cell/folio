@@ -1,18 +1,21 @@
-footer 
-    .line 
-    section 
-        div 
-            div 
-                div
-                    .logo 
-                        include ../../../dist/assets/images/Logo.svg
-                        h5 Stanley
-                    p stanley@stanley-dev.ml 
+footer
+    .container
+        .row
+            div
+                .logo Stanley<span class="grad">.dev</span>
                 p Web designer and front-end developer
-            div 
-                h4 Media
-                div.icons
-                    include ../../../dist/assets/images/Github.svg
-                    include ../../../dist/assets/images/Discord.svg
-                    include ../../../dist/assets/images/Figma.svg
-        p © Copyright 2022. Made by Stanley
+                p Lagos, Nigeria
+            div
+                p Pages
+                each p in pages
+                    p: a(href=p[0]) #{p[2]}
+            .icons
+                a(href="#", aria-label="GitHub")
+                    +icon('github')
+                a(href="#", aria-label="Discord")
+                    +icon('discord')
+                a(href="#", aria-label="Figma")
+                    +icon('figma')
+                a(href="mailto:stanley@stanley.me", aria-label="Email")
+                    +icon('mail')
+        p.copy © 2026 Stanley Orabueze. Built with Pug, SCSS &amp; TypeScript.

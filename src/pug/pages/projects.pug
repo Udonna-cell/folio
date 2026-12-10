@@ -1,0 +1,27 @@
+extends ../layout.pug
+
+block title
+    title Projects | Stanley Orabueze
+
+block header
+    - var page = 'projects'
+    include ../components/nav.pug
+    header.page-hero.container
+        .eyebrow // projects
+        h1 Things I've #[span.grad built]
+        p Web apps, bots and tools, from client work to experiments. Filter by type.
+
+block main
+    main.container
+        section
+            .filters
+                button.on(data-f="all") All
+                button(data-f="web") Web
+                button(data-f="bot") Bots
+                button(data-f="tool") Tools
+            .grid-projects
+                each p in projects
+                    +card(p)
+
+block footer
+    include ../components/footer.pug

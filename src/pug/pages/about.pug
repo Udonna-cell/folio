@@ -1,0 +1,63 @@
+extends ../layout.pug
+
+block title
+    title About | Stanley Orabueze
+
+block header
+    - var page = 'about'
+    include ../components/nav.pug
+    header.page-hero.container
+        .eyebrow // about-me
+        h1 Self-taught, #[span.grad curious], shipping
+        p Developer and designer in Lagos, Nigeria, building for the web since 2022.
+
+block main
+    main.container
+        section
+            .about.reveal
+                img.avatar(src="assets/images/avatar.svg", alt="Stanley portrait placeholder", width="400", height="400")
+                div
+                    p I'm a self-taught developer who started by tinkering with Discord bots and ended up building full products. I like the whole path from Figma file to deployed API.
+                    p I care about fast, accessible, well-structured interfaces and code that the next person can read. Outside of work you'll find me customizing my Arch setup or learning something new.
+                    .cta
+                        a.btn.primary(href="contact.html") Work with me
+                        a.btn(href="projects.html") See my work
+        section
+            .sec-head.reveal
+                h2 #[span #]journey
+                i
+            .timeline.reveal
+                //- Sample timeline, replace with your real milestones
+                .item
+                    time 2022
+                    h4 Started learning web development
+                    p HTML, CSS and JavaScript through projects and Discord bots.
+                .item
+                    time 2023
+                    h4 First freelance clients
+                    p Shipped hosting and bot platforms with Flask, Express and React.
+                .item
+                    time 2024
+                    h4 Full-stack with TypeScript
+                    p Moved to typed codebases, PostgreSQL and design systems.
+                .item
+                    time Now
+                    h4 Open to new projects
+                    p Taking on freelance work and sharpening design and performance skills.
+        section
+            .sec-head.reveal
+                h2 #[span #]principles
+                i
+            .skills
+                .box.reveal
+                    h4 #[span //] Simple
+                    p.muted Clear structure beats clever tricks. Ship the smallest thing that works.
+                .box.reveal
+                    h4 #[span //] Accessible
+                    p.muted Semantic HTML, keyboard support and contrast from day one.
+                .box.reveal
+                    h4 #[span //] Fast
+                    p.muted Lean assets and minimal JavaScript, so pages load instantly.
+
+block footer
+    include ../components/footer.pug

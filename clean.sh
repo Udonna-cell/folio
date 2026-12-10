@@ -1,1 +1,1 @@
-rm -rf dist/css/ dist/index.html dist/js/
+rm -rf dist/css dist/js dist/assets dist/*.html

@@ -10,7 +10,8 @@
     "compile:sass": "sass --watch src/sass:dist/css",
     "compile:ts": "tsc -w",
     "setup": "bash setup.sh",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "compile:assets": "rm -rf dist/assets && mkdir -p dist && cp -r src/assets dist/assets"
   },
   "keywords": [],
   "author": "",
@@ -18,7 +19,7 @@
   "devDependencies": {
     "pug": "^3.0.2",
     "pug-cli": "^1.0.0-alpha6",
-    "sass": "^1.69.7", 
+    "sass": "^1.69.7",
     "typescript": "^5.3.3"
   }
 }

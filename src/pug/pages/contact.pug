@@ -1,0 +1,73 @@
+extends ../layout.pug
+
+block title
+    title Contact | Stanley Orabueze
+
+block header
+    - var page = 'contact'
+    include ../components/nav.pug
+    header.page-hero.container
+        .eyebrow // contacts
+        h1 Let's #[span.grad talk]
+        p Freelance work, collaborations or a quick question. I usually reply within a day.
+
+block main
+    main.container
+        section
+            .contact-grid
+                form#contact-form.form.reveal(novalidate)
+                    label Name
+                        input(name="name", autocomplete="name", required)
+                        span.err
+                    label Email
+                        input(name="email", type="email", autocomplete="email", required)
+                        span.err
+                    label Topic
+                        select(name="topic")
+                            option Freelance project
+                            option Collaboration
+                            option Question
+                    label Message
+                        textarea(name="message", rows="6", required)
+                        span.err
+                    button.btn.primary(type="submit") Send message
+                        +icon('send', 16)
+                    p.ok(hidden) Opening your email app to send this message...
+                aside.info.reveal
+                    a.row-item(href="mailto:stanley@stanley.me")
+                        +icon('mail')
+                        div
+                            b Email
+                            span stanley@stanley.me
+                    a.row-item(href="#")
+                        +icon('discord')
+                        div
+                            b Discord
+                            span !stanley#3519
+                    .row-item
+                        +icon('pin')
+                        div
+                            b Location
+                            span Lagos, Nigeria
+                    .row-item
+                        +icon('clock')
+                        div
+                            b Response time
+                            span Within 24 hours
+        section
+            .sec-head.reveal
+                h2 #[span #]faq
+                i
+            .faq.reveal
+                details
+                    summary What do you work on?
+                    p Responsive websites, web apps, APIs and Discord bots, from design to deployment.
+                details
+                    summary Are you available for freelance?
+                    p Yes, I'm currently taking on new projects.
+                details
+                    summary How does a project start?
+                    p Send a short brief above. We'll agree scope, timeline and price, then I share progress along the way.
+
+block footer
+    include ../components/footer.pug

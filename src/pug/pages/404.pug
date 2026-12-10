@@ -1,0 +1,17 @@
+extends ../layout.pug
+
+block title
+    title Page not found | Stanley Orabueze
+
+block header
+    - var page = '404'
+    include ../components/nav.pug
+    .nf
+        h1.grad 404
+        p This page doesn't exist or has moved.
+        .cta
+            a.btn.primary(href="index.html") Back home
+            a.btn(href="projects.html") See projects
+
+block footer
+    include ../components/footer.pug

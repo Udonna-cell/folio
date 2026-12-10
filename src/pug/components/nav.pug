@@ -1,37 +1,16 @@
-nav.close
-    div 
-        .logo
-            img(src="./assets/images/Logo.svg", alt="logo")
-            p stabug6
-        .burger 
-            img(src="./assets/images/Frame 60.svg", alt="burger-close")
+nav
+    a.logo(href="index.html")
+        b S
+        | stanley
     ul
-        li
-            a(href="") 
-                span #
-                |home
-        li
-            a(href="") 
-                span #
-                |works
-        li
-            a(href="") 
-                span #
-                |about-me
-        li
-            a(href="") 
-                span #
-                |contacts
-    .media 
-        //- line svg here
-        include ../../../dist/assets/images/Github.svg
-        include ../../../dist/assets/images/Figma.svg
-        include ../../../dist/assets/images/Dribble.svg
-
-        //- need icons here
-
-.media-desktop 
-        include ../../../dist/assets/images/Line 10 (Stroke).svg
-        include ../../../dist/assets/images/Github.svg
-        include ../../../dist/assets/images/Figma.svg
-        include ../../../dist/assets/images/Dribble.svg
+        each p in pages
+            li
+                a(href=p[0], class=(page == p[1] ? 'active' : ''))
+                    span #
+                    | #{p[2]}
+    .actions
+        button.theme(aria-label="Toggle theme")
+            +icon('sun')
+            +icon('moon')
+        button.burger(aria-label="Menu")
+            +icon('menu')
