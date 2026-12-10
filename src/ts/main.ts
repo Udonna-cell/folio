@@ -11,13 +11,13 @@ document.querySelector('.burger')?.addEventListener('click', () => nav?.classLis
 
 // Scroll progress + back to top
 const bar = document.querySelector<HTMLElement>('.progress');
-const top = document.querySelector<HTMLElement>('.top');
+const topBtn = document.querySelector<HTMLElement>('.top');
 window.addEventListener('scroll', () => {
   const max = root.scrollHeight - root.clientHeight;
   if (bar && max > 0) bar.style.width = (root.scrollTop / max) * 100 + '%';
-  top?.classList.toggle('show', root.scrollTop > 600);
+  topBtn?.classList.toggle('show', root.scrollTop > 600);
 }, { passive: true });
-top?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+topBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 // Reveal on scroll
 const io = new IntersectionObserver(es => es.forEach(e => {
